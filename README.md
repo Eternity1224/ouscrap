@@ -175,8 +175,9 @@ cd backend && .venv/bin/python -m pytest -q
 cd frontend && npm run lint && npm test && npm run build
 ```
 
-La CI GitHub Actions (`.github/workflows/ci.yml`) exécute le lint, les tests et le build sur chaque push
-et pull request.
+Les vérifications se font en local via les commandes ci-dessus ou `make test` (tests backend, lint,
+tests et build frontend). La validation Docker se fait avec `docker compose config -q` et
+`docker compose build`.
 
 ## Sécurité
 
