@@ -41,7 +41,7 @@ def get_stats(db: Session, user_id: int | None = None) -> dict:
     by_region = {r[0] or "Non précisée": r[1] for r in region_rows}
 
     validity_rows = docs_q.with_entities(Document.deadline, Document.relevance_score).all()
-    by_validity = {"valid": 0, "expiring": 0, "expired": 0, "unknown": 0}
+    by_validity = {"valid": 0, "expiring": 0, "unknown": 0}
     relevance_total = 0.0
     for deadline, score in validity_rows:
         status = validity_status(deadline)

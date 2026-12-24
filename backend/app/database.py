@@ -175,11 +175,6 @@ def _migrate_sqlite(conn, tables: set[str]) -> None:
     if "users" in tables:
         if "is_admin" not in _table_columns(conn, "users"):
             conn.execute(text("ALTER TABLE users ADD COLUMN is_admin BOOLEAN NOT NULL DEFAULT 0"))
-        has_admin = conn.execute(text("SELECT id FROM users WHERE is_admin = 1 LIMIT 1")).scalar()
-        if has_admin is None:
-            first_user = conn.execute(text("SELECT id FROM users ORDER BY id LIMIT 1")).scalar()
-            if first_user is not None:
-                conn.execute(text("UPDATE users SET is_admin = 1 WHERE id = :uid"), {"uid": first_user})
 
     if "collections" in tables and "profile_id" in _table_columns(conn, "collections"):
         _rebuild_collections_without_profile(conn)
@@ -215,8 +210,8 @@ def _migrate_sqlite(conn, tables: set[str]) -> None:
 
 
 def _clean_stored_texts(conn) -> None:
-    """Rend les textes deja stockes propres (entites, apostrophes, tirets cadratins)."""
-    if not hasattr(conn, "exec_driver_sql"):
+    """Rend les textes deja stockes propres (migration SQLite historique)."""
+    if getattr(conn.dialect, "name", "") != "sqlite" or not hasattr(conn, "exec_driver_sql"):
         return
     try:
         tables = {row[0] for row in conn.exec_driver_sql("SELECT name FROM sqlite_master WHERE type='table'")}
@@ -258,6 +253,12 @@ def ensure_schema() -> None:
             tables = {row[0] for row in conn.execute(text("SELECT name FROM sqlite_master WHERE type='table'"))}
             _migrate_sqlite(conn, tables)
         _clean_stored_texts(conn)
+        # Garantit qu'un administrateur existe (premier compte promu).
+        has_admin = conn.execute(text("SELECT id FROM users WHERE is_admin = true LIMIT 1")).scalar()
+        if has_admin is None:
+            first_user = conn.execute(text("SELECT id FROM users ORDER BY id LIMIT 1")).scalar()
+            if first_user is not None:
+                conn.execute(text("UPDATE users SET is_admin = true WHERE id = :uid"), {"uid": first_user})
 
 
 def get_db():

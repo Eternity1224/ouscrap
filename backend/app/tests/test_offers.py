@@ -95,7 +95,7 @@ def test_documents_sorted_by_validity_relevance_and_region():
     assert auto["region"] == "Bretagne"
 
     stats = client.get("/api/v1/dashboard/").json()
-    assert stats["documents_by_validity"]["expired"] == 0
+    assert "expired" not in stats["documents_by_validity"]
     assert stats["documents_by_validity"]["unknown"] == 1
     assert stats["total_documents"] == 6  # 5 actifs + l'offre sans date limite
     assert stats["documents_by_region"]["Bénin"] >= 2

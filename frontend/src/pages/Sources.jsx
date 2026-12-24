@@ -7,6 +7,7 @@ import Input from '../components/common/Input';
 import Select from '../components/common/Select';
 import Loading from '../components/common/Loading';
 import EmptyState from '../components/common/EmptyState';
+import Icon from '../components/common/Icon';
 import { useSourcesQuery, useSourceMutations } from '../hooks/useSources';
 import { useToast } from '../store/uiStore';
 import { useAuth } from '../hooks/useAuth';
@@ -116,7 +117,15 @@ export default function Sources() {
                         <Button variant="secondary" size="sm" onClick={() => toggleActive(source)}>
                           {source.active ? 'Désactiver' : 'Activer'}
                         </Button>{' '}
-                        <Button variant="ghost" size="sm" onClick={() => handleDelete(source)}>Supprimer</Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleDelete(source)}
+                          title={`Supprimer ${source.name}`}
+                          aria-label={`Supprimer la source ${source.name}`}
+                        >
+                          <Icon name="delete" /> Supprimer
+                        </Button>
                       </td>
                     )}
                   </tr>

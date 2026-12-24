@@ -5,7 +5,6 @@ import { formatNumber } from '../../utils/formatNumber';
 const VALIDITY_META = [
   { key: 'valid', label: 'Valides', color: 'var(--color-success)', dotClass: 'valid' },
   { key: 'expiring', label: 'Expirent bientôt', color: 'var(--color-warning)', dotClass: 'expiring' },
-  { key: 'expired', label: 'Expirées', color: 'var(--color-danger)', dotClass: 'expired' },
   { key: 'unknown', label: 'Sans date limite', color: 'rgb(148 163 184 / 80%)', dotClass: 'unknown' },
 ];
 

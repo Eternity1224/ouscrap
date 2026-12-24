@@ -22,9 +22,11 @@ def get_user_by_email(db: Session, email: str):
 def create_user(db: Session, user_in: UserCreate):
     if get_user_by_email(db, user_in.email):
         return None
+    first_account = db.query(User).count() == 0
     db_user = User(
         email=user_in.email,
         password_hash=hash_password(user_in.password),
+        is_admin=first_account,
     )
     db.add(db_user)
     try:

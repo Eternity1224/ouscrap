@@ -5,6 +5,7 @@ import Sidebar from '../components/layout/Sidebar';
 import ForgotPassword from '../pages/ForgotPassword';
 import ResetPassword from '../pages/ResetPassword';
 import { NAV_ITEMS } from '../utils/constants';
+import ValidityChart from '../components/dashboard/ValidityChart';
 
 describe('navigation', () => {
   it("n'expose plus d'onglets Mots-cles ni Categories", () => {
@@ -47,5 +48,19 @@ describe('reinitialisation du mot de passe', () => {
     );
     expect(screen.getByRole('heading', { name: 'Nouveau mot de passe' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Réinitialiser' })).toBeDisabled();
+  });
+});
+
+describe('tableau de bord', () => {
+  it("n'affiche plus la ligne Expirées dans la validité des offres", () => {
+    render(
+      <MemoryRouter>
+        <ValidityChart data={{ valid: 2, expiring: 1, unknown: 3 }} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('Valides')).toBeInTheDocument();
+    expect(screen.getByText('Expirent bientôt')).toBeInTheDocument();
+    expect(screen.getByText('Sans date limite')).toBeInTheDocument();
+    expect(screen.queryByText(/Expirées/)).not.toBeInTheDocument();
   });
 });
