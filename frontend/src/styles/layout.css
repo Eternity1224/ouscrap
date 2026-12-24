@@ -1,0 +1,220 @@
+/**
+ * @section Coquille applicative (sidebar, topbar, contenu)
+ */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-shell__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin-left: var(--sidebar-width);
+  transition: margin-left 200ms ease;
+}
+
+.app-shell__main--no-sidebar {
+  margin-left: 0;
+}
+
+.app-content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-6);
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  width: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-5) var(--space-4);
+  color: #e2e8f0;
+  background: linear-gradient(180deg, rgb(15 23 42 / 86%) 0%, rgb(30 41 59 / 76%) 100%);
+  border-right: 1px solid rgb(255 255 255 / 12%);
+  box-shadow: 8px 0 32px rgb(15 23 42 / 16%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  visibility: visible;
+  transition: transform 200ms ease, visibility 200ms;
+}
+
+/* Burger : sidebar repliee a toutes les largeurs (tiroir sur mobile, repli sur desktop). */
+.sidebar--closed {
+  transform: translateX(-100%);
+  visibility: hidden;
+}
+
+/* Fond sombre derriere le tiroir mobile (visible uniquement <= 960px). */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  padding: 0;
+  border: none;
+  background: rgb(15 23 42 / 32%);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-2);
+}
+
+.sidebar__logo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  font-weight: 800;
+  color: #0f172a;
+  background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, #818cf8 100%);
+  box-shadow: 0 6px 18px rgb(56 189 248 / 38%);
+}
+
+.sidebar__name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #fff;
+}
+
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: #cbd5e1;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.sidebar__link:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 8%);
+  text-decoration: none;
+}
+
+.sidebar__link--active {
+  color: #fff;
+  background: rgb(56 189 248 / 18%);
+}
+
+.sidebar__icon {
+  width: 1.35rem;
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.sidebar__footer {
+  margin-top: auto;
+  padding: 0 var(--space-2);
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--topbar-height);
+  padding: 0 var(--space-6);
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 24px rgb(15 23 42 / 6%);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* Toujours affiche : il replie/deplie la sidebar sur desktop comme sur mobile.
+   (Ne pas remettre display:none ici : .btn est charge apres layout.css et l'ecraserait.) */
+.topbar .topbar__menu {
+  display: inline-flex;
+}
+
+.topbar__spacer {
+  flex: 1;
+}
+
+.topbar__ws {
+  display: inline-flex;
+  font-size: 0.65rem;
+  color: var(--color-border-strong);
+}
+
+.topbar__ws--on {
+  color: var(--color-success);
+}
+
+.topbar__user {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.breadcrumbs {
+  margin-bottom: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.breadcrumbs__item + .breadcrumbs__item::before {
+  content: '/';
+  margin-right: var(--space-2);
+  color: var(--color-border-strong);
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.page-header__title {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.page-header__subtitle {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+}
+
+.page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

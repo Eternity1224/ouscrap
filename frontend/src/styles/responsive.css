@@ -1,0 +1,112 @@
+/**
+ * @section Responsive (mobile-first / points de rupture)
+ * La sidebar passe en tiroir sous 960px, les tableaux deviennent des cartes sous 640px.
+ */
+@media (max-width: 960px) {
+  .app-shell__main {
+    margin-left: 0;
+  }
+
+  .sidebar {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar-backdrop {
+    display: block;
+  }
+
+  .topbar .topbar__menu {
+    display: inline-flex;
+  }
+
+  .app-content {
+    padding: var(--space-4);
+  }
+
+  .topbar {
+    padding: 0 var(--space-4);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-header__actions {
+    width: 100%;
+  }
+
+  .page-header__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .table tr {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .table td {
+    padding: var(--space-1) 0;
+    border: none;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    display: inline-block;
+    min-width: 90px;
+    margin-right: var(--space-2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .table__truncate {
+    max-width: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .filters-bar,
+  .filters-bar__view {
+    width: 100%;
+  }
+
+  .filters-bar__view .btn {
+    flex: 1;
+  }
+
+  .chart__row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .chart__track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .modal {
+    max-height: 95vh;
+  }
+
+  .topbar__user {
+    display: none;
+  }
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+*.db
+*.db-shm
+*.db-wal
+celerybeat-schedule*
+app/tests/
+.git/
