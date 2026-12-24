@@ -1,10 +1,7 @@
-import { useState } from 'react';
 import Breadcrumbs from '../components/layout/Breadcrumbs';
 import PageHeader from '../components/layout/PageHeader';
 import Button from '../components/common/Button';
 import Badge from '../components/common/Badge';
-import Input from '../components/common/Input';
-import Select from '../components/common/Select';
 import Loading from '../components/common/Loading';
 import EmptyState from '../components/common/EmptyState';
 import Icon from '../components/common/Icon';
@@ -12,30 +9,13 @@ import { useSourcesQuery, useSourceMutations } from '../hooks/useSources';
 import { useToast } from '../store/uiStore';
 import { useAuth } from '../hooks/useAuth';
 
-const EMPTY = { name: '', url: '', type: 'html' };
-
 /** Gestion des sources de scraping. */
 export default function Sources() {
   const addToast = useToast();
   const { user } = useAuth();
   const isAdmin = Boolean(user?.is_admin);
   const { data: sources = [], isLoading } = useSourcesQuery({ limit: 200 });
-  const { createSource, updateSource, deleteSource } = useSourceMutations();
-  const [form, setForm] = useState(EMPTY);
-
-  const setField = (key) => (e) => setForm((prev) => ({ ...prev, [key]: e.target.value }));
-
-  const handleCreate = async (event) => {
-    event.preventDefault();
-    if (!form.name.trim() || !form.url.trim()) return;
-    try {
-      await createSource.mutateAsync({ name: form.name.trim(), url: form.url.trim(), type: form.type, active: true });
-      setForm(EMPTY);
-      addToast('Source ajoutée', 'success');
-    } catch (err) {
-      addToast(err.message, 'danger');
-    }
-  };
+  const { updateSource, deleteSource } = useSourceMutations();
 
   const toggleActive = async (source) => {
     try {
@@ -70,24 +50,11 @@ export default function Sources() {
             La gestion des sources est réservée aux administrateurs. Vous pouvez consulter la liste.
           </p>
         )}
-        {isAdmin && (
-        <form className="card form-inline" onSubmit={handleCreate}>
-          <Input label="Nom" value={form.name} onChange={setField('name')} required maxLength={200} />
-          <Input label="URL" type="url" value={form.url} onChange={setField('url')} required maxLength={2000} />
-          <Select label="Type" value={form.type} onChange={setField('type')}>
-            <option value="html">HTML</option>
-            <option value="api">API</option>
-            <option value="rss">RSS</option>
-            <option value="dynamic">Dynamique</option>
-          </Select>
-          <Button type="submit" loading={createSource.isPending}>Ajouter</Button>
-        </form>
-        )}
 
         {isLoading ? (
           <Loading />
         ) : sources.length === 0 ? (
-          <EmptyState title="Aucune source" message="Ajoutez une source ou redémarrez le backend pour seeder le registre." />
+          <EmptyState title="Aucune source" message="Aucune source enregistrée." />
         ) : (
           <div className="table-wrap">
             <table className="table">

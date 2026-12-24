@@ -13,7 +13,6 @@ import CollectionProgress from '../components/collections/CollectionProgress';
 import CollectionCard from '../components/collections/CollectionCard';
 import CollectionHistory from '../components/collections/CollectionHistory';
 import { useCollectionsQuery, useCollectionResults, useRunCollection, useDeleteCollection } from '../hooks/useCollections';
-import { useSourcesQuery } from '../hooks/useSources';
 import { useToast } from '../store/uiStore';
 import { formatDateShort } from '../utils/formatDate';
 import { decodeHtml } from '../utils/decodeHtml';
@@ -26,14 +25,13 @@ export default function Collections() {
   const [selected, setSelected] = useState(null);
   const [modal, setModal] = useState(null);
   const { data: collections = [], isLoading } = useCollectionsQuery({ limit: 200 });
-  const { data: sources = [] } = useSourcesQuery({ only_active: true, limit: 200 });
   const { data: results = [], isLoading: resultsLoading } = useCollectionResults(selected?.id);
   const runCollection = useRunCollection();
   const deleteCollection = useDeleteCollection();
 
-  const handleRun = async (chosenSources) => {
+  const handleRun = async () => {
     try {
-      const created = await runCollection.mutateAsync(chosenSources);
+      const created = await runCollection.mutateAsync();
       setSelected(created);
       addToast(`Collecte terminée : ${created.results_count} nouveau(x) document(s)`, 'success');
     } catch (err) {
@@ -67,7 +65,7 @@ export default function Collections() {
       />
 
       <div className="stack">
-        <CollectionControls sources={sources} onRun={handleRun} running={runCollection.isPending} />
+        <CollectionControls onRun={handleRun} running={runCollection.isPending} />
 
         {selected && (
           <section className="stack" aria-label="Collecte sélectionnée">
@@ -127,7 +125,7 @@ export default function Collections() {
           ) : collections.length === 0 ? (
             <EmptyState
               title="Aucune collecte"
-              message="Cochez vos sources et lancez votre première collecte."
+              message="Lancez votre première collecte pour récupérer des documents."
               icon="sync"
             />
           ) : (

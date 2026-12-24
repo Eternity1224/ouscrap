@@ -1229,24 +1229,6 @@
   flex: 1 1 220px;
 }
 
-.collection-controls__sources {
-  margin: var(--space-4) 0 0;
-  padding: 0;
-  border: none;
-}
-
-.collection-controls__sources legend {
-  margin-bottom: var(--space-2);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.collection-controls__checks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
 .collection-progress {
   display: flex;
   flex-wrap: wrap;

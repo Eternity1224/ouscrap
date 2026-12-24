@@ -12,11 +12,10 @@ export function getCollection(id) {
   return apiFetch(`/collections/${id}`);
 }
 
-export function runCollection(sources) {
-  // Sans profil : le backend utilise les mots-clés actifs et les catégories de l'utilisateur.
-  const payload = {};
-  if (sources && sources.length) payload.sources = sources;
-  return apiFetch('/collections/run', { method: 'POST', body: payload });
+export function runCollection() {
+  // Sans profil : le backend utilise toutes les sources actives, les mots-clés actifs
+  // et les catégories de l'utilisateur.
+  return apiFetch('/collections/run', { method: 'POST', body: {} });
 }
 
 export function getCollectionResults(id, params = {}) {
